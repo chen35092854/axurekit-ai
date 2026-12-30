@@ -1,0 +1,21 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+projects/
+input/
+build/
+test-output/
+模拟资料/
+输出/
+*.rplib
+*.rp
+!/AxureKit AI/templates/blank.rp
+*.zip
+!/release/axurekit-ai.zip

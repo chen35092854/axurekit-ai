@@ -1,0 +1,762 @@
+[
+  {
+    "group": "导航与布局",
+    "key": "header",
+    "name": "集团导航",
+    "desc": "白底导航与栏目选中态。切换下方示例，可对照八个栏目中的高亮位置。",
+    "example": "home",
+    "call": "",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "导航与布局",
+    "key": "sidebar",
+    "name": "侧边菜单",
+    "desc": "适合系统管理等二级模块，当前项用浅色背景标明。",
+    "example": "roles",
+    "call": "p.sidebar(0, 0, 216, [('roles', '角色权限'), ('audit', '操作审计'), ('draft', '任务草稿')], 'roles')",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "导航与布局",
+    "key": "breadcrumb",
+    "name": "面包屑",
+    "desc": "前序层级可返回，末级保留当前标题。",
+    "example": "profile",
+    "call": "p.breadcrumb(0, 0, [('应用中心', 'center'), ('人员名册', 'roster'), ('人员档案', None)])",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "导航与布局",
+    "key": "tabs",
+    "name": "页签",
+    "desc": "同一业务对象按任务分组，切换页面时保留清晰的当前位置。",
+    "example": "appeal",
+    "call": "p.tabs(0, 0, [('base', '组织计分表', 'score'), ('edit', '复议申请', 'appeal')], 'edit')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "导航与布局",
+    "key": "panel",
+    "name": "内容面板",
+    "desc": "标题左对齐，范围、周期和计量单位放在右侧。",
+    "example": "org",
+    "call": "p.panel(0, 0, 540, 116, '部门编制', '期末在岗口径  /  人')",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "导航与布局",
+    "key": "entry",
+    "name": "应用入口",
+    "desc": "将一个跨页面流程组织为单个入口。",
+    "example": "center",
+    "call": "p.entry(0, 0, 432, '01', '风险预警', '跨域风险台账、筛选、排序与批量分派', 'risk')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "基础组件",
+    "key": "btn",
+    "name": "操作按钮",
+    "desc": "主操作、次操作、弱强调、危险和文字操作。危险动作须提供撤销或二次确认。",
+    "example": "draft",
+    "call": "p.btn(0, 0, 142, '提交复核', 'home', 'b0', 'main')\np.btn(156, 0, 142, '取 消', 'home', 'b1', 'base')\np.btn(312, 0, 142, '批量分派', 'home', 'b2', 'light')\np.btn(0, 56, 142, '删除任务', 'home', 'b3', 'danger')\np.btn(156, 56, 142, '查看明细', 'home', 'b4', 'link')",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "基础组件",
+    "key": "label",
+    "name": "文字与数字",
+    "desc": "页标题、段落标题、正文和补充说明四档层级。",
+    "example": "home",
+    "call": "p.label(0, 0, 410, 42, '工资总额穿透监管', 'ink', 28, 700)\np.label(0, 48, 410, 42, '所属单位执行情况', 'ink', 18, 700)\np.label(0, 96, 410, 42, '本期累计发放 10,980 万元', 'text', 14, 400)\np.label(0, 144, 410, 42, '截至 2026 年 11 月 30 日', 'muted', 13, 400)",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "基础组件",
+    "key": "icon",
+    "name": "功能图标",
+    "desc": "以几何形状和字符形成标记，可用于新增、提醒、错误和完成，须配合文字。",
+    "example": "upload",
+    "call": "p.icon(0, 0, '+', 'brand')\np.icon(60, 0, '!', 'amber')\np.icon(120, 0, '×', 'red')\np.icon(180, 0, '✓', 'green')",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "基础组件",
+    "key": "tag",
+    "name": "状态标签",
+    "desc": "状态用词和色彩同时区分，隐藏数字时保留单位含义。",
+    "example": "ledger",
+    "call": "p.tag(0, 0, '待处理', 'brand')\np.tag(99, 0, '待复核', 'amber')\np.tag(198, 0, '超预算', 'red')\np.tag(297, 0, '已办结', 'green')\np.tag(396, 0, '已撤销', 'muted')",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "基础组件",
+    "key": "rule",
+    "name": "分割线",
+    "desc": "1 px 的低对比线分隔同级信息。",
+    "example": "review",
+    "call": "p.rule(0, 0, 500)",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "基础组件",
+    "key": "rect",
+    "name": "色块",
+    "desc": "使用主题色名而非复制十六进制值。",
+    "example": "home",
+    "call": "p.rect(0, 0, 64, 42, 'brand', 6)\np.rect(78, 0, 64, 42, 'mark', 6)\np.rect(156, 0, 64, 42, 'soft', 6)\np.rect(234, 0, 64, 42, 'mint', 6)\np.rect(312, 0, 64, 42, 'sand', 6)\np.rect(390, 0, 64, 42, 'rose', 6)",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "基础组件",
+    "key": "group_title",
+    "name": "分区标题",
+    "desc": "蓝色短线标识分区，右侧呈现规则或单位。",
+    "example": "profile",
+    "call": "p.group_title(0, 0, 520, '岗位信息', '核定编制  /  人')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "搜索与筛选",
+    "key": "searchbox",
+    "name": "搜索框与重置",
+    "desc": "在预警台账中可检索 HT-008、YJ-2026-1128，其他值进入空态。",
+    "example": "risk",
+    "call": "p.searchbox(0, 0, 510, 'code', '输入预警编号', 'contract', 'risk')",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "搜索与筛选",
+    "key": "filterbar",
+    "name": "筛选工具栏",
+    "desc": "下拉选择、查询与重置。演示数据按部门分两页。",
+    "example": "roster",
+    "call": "p.filterbar(0, 0, 640, 'filter', '部门', ['全部部门', '技术中心', '工程管理部'], 'roster2', 'roster')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "搜索与筛选",
+    "key": "advanced",
+    "name": "多条件筛选与展开收起",
+    "desc": "支持按业务领域、起止日期组合查询，校验倒序区间。",
+    "example": "risk",
+    "call": "",
+    "module": "library/controls.py",
+    "variant": "advanced"
+  },
+  {
+    "group": "搜索与筛选",
+    "key": "period",
+    "name": "日期区间",
+    "desc": "选择起始日与截止日。样板使用给定日期列表，未提供完整日历。",
+    "example": "risk",
+    "call": "p.period(0, 0, 508, 'window', ['2026-11-01', '2026-11-20'], ['2026-11-30', '2026-11-10'])",
+    "module": "library/patterns.py",
+    "variant": "advanced"
+  },
+  {
+    "group": "表格与数据",
+    "key": "table",
+    "name": "数据表格",
+    "desc": "表头写明金额单位，数值右对齐，状态单独成列。",
+    "example": "ledger",
+    "call": "p.table(0, 0, [172, 138, 112, 118], ['单位', '预算（万元）', '执行率', '状态'], [['华东工程公司', '4,800', '102.50%', ('tag', '超预算', 'red')], ['技术服务公司', '1,200', '75.00%', ('tag', '预算内', 'green')]], 56, (1, 2))",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "表格与数据",
+    "key": "pager",
+    "name": "分页",
+    "desc": "用于小规模样本，点击页码切换固定数据页。",
+    "example": "roster",
+    "call": "p.pager(0, 0, ['roster', 'roster2'], 0, 6)",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "表格与数据",
+    "key": "sortby",
+    "name": "排序",
+    "desc": "按预警超额金额升序或降序，使用两份样板数据视图。",
+    "example": "risk",
+    "call": "p.sortby(0, 0, 166, '按金额升序', 'ascending')",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "表格与数据",
+    "key": "batch",
+    "name": "批量操作",
+    "desc": "复选至少一条才允许模拟分派，不连接真实任务队列。",
+    "example": "risk",
+    "call": "",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "表格与数据",
+    "key": "metric",
+    "name": "指标组",
+    "desc": "金额与单位分开，明确统计范围。",
+    "example": "home",
+    "call": "p.metric(0, 0, 246, '年度预算（万元）', '12,000', '集团汇总  /  4 家单位')\np.metric(270, 0, 220, '超预算单位', '1 家', '超出 120 万元', 'red')",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "表格与数据",
+    "key": "bar",
+    "name": "进度条",
+    "desc": "统一基准。超额比较时扩大绘图区，保留预算标线。",
+    "example": "home",
+    "call": "p.bar(0, 0, 472, 0.72)\np.bar(0, 28, 472, 0.94, 'orange')",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "表格与数据",
+    "key": "trend",
+    "name": "分期对比柱图",
+    "desc": "使用相同基线比较各期数值，强调最新一期。",
+    "example": "contract",
+    "call": "p.trend(0, 0, 520, 212, [('8 月', 360), ('10 月', 480), ('11 月', 396)])",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "表格与数据",
+    "key": "distribution",
+    "name": "结构占比条",
+    "desc": "按各组人数比例分段，配文字图例。",
+    "example": "grid",
+    "call": "p.distribution(0, 0, 498, [('高潜力', 5, 'brand'), ('中潜力', 5, 'green'), ('低潜力', 2, 'orange')])",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "field",
+    "name": "单行输入框",
+    "desc": "可输入文字并查看聚焦状态。",
+    "example": "feedback",
+    "call": "p.field(0, 0, 440, 'opinion', '请输入整改意见')\np.field(0, 60, 440, 'memo', '', '已完成预算核对')",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "formrow",
+    "name": "必填与选填",
+    "desc": "标签始终可见，必填用星号区分。",
+    "example": "appeal",
+    "call": "p.formrow(0, 0, 480, 'explain', '复议原因', '请说明需要核对的指标')\np.formrow(0, 100, 480, 'note', '补充说明', '选填', '', False)",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "select",
+    "name": "下拉选择",
+    "desc": "使用下拉选择控件，选项文本可参与业务判断。",
+    "example": "rule",
+    "call": "p.select(0, 0, 360, 'chosen', ['全部领域', '工资总额', '采购合同'])",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "radio",
+    "name": "单选组",
+    "desc": "同组互斥，默认选择一种办理类型。",
+    "example": "transfer",
+    "call": "p.radio(0, 0, 156, 'normal', 'mode', '常规调岗', True)\np.radio(170, 0, 156, 'rotation', 'mode', '轮岗培养')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "check",
+    "name": "复选框",
+    "desc": "适合授权项、勾选确认及批量选择。",
+    "example": "roles",
+    "call": "p.check(0, 0, 146, 'read', '汇总查看', True)\np.check(150, 0, 146, 'review', '办理')\np.check(300, 0, 146, 'export', '导出')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "day",
+    "name": "生效日期",
+    "desc": "限定日期选择，适合只允许若干生效日的业务。",
+    "example": "transfer",
+    "call": "p.day(0, 0, 362, 'effective', '生效日期', ['2027-01-01', '2027-02-01', '2027-03-01'])",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "choices",
+    "name": "列表选择",
+    "desc": "选项常驻，适合小规模人员或岗位清单。",
+    "example": "transfer",
+    "call": "p.choices(0, 0, 352, 114, 'names', ['林悦 · HR-018', '许明 · HR-022', '周禾 · HR-038'])",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "readout",
+    "name": "只读字段",
+    "desc": "浅灰背景与普通输入框区分。",
+    "example": "transfer",
+    "call": "p.readout(0, 0, 460, '申请单位', '华东工程公司')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "upload",
+    "name": "文件上传区",
+    "desc": "网页仅在本地检查扩展名与 10 MB 限制。业务原型稿使用模拟文件，后续校验使用内置样本。",
+    "example": "upload",
+    "call": "p.upload(0, 0, 548)",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "表单录入",
+    "key": "fileline",
+    "name": "附件条目",
+    "desc": "展示文件名、版本和关联操作，示例不下载真实附件。",
+    "example": "delivery",
+    "call": "p.fileline(0, 0, 532, '岗位与编制优化方案.pdf', 'V0.9    /    咨询成果', '查看样表', 'org', 'preview')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "弹窗",
+    "key": "confirm",
+    "name": "二次确认",
+    "desc": "办结前确认，可以取消并回到原表单。",
+    "example": "review",
+    "call": "",
+    "module": "library/components.py",
+    "variant": "approve"
+  },
+  {
+    "group": "弹窗",
+    "key": "dialog",
+    "name": "新增任务弹窗",
+    "desc": "由同一弹窗组件生成，字段状态和确认动作随模式变化。",
+    "example": "draft",
+    "call": "",
+    "module": "library/controls.py",
+    "variant": "create_open"
+  },
+  {
+    "group": "弹窗",
+    "key": "dialog",
+    "name": "编辑任务弹窗",
+    "desc": "由同一弹窗组件生成，字段状态和确认动作随模式变化。",
+    "example": "draft",
+    "call": "",
+    "module": "library/controls.py",
+    "variant": "edit_open"
+  },
+  {
+    "group": "弹窗",
+    "key": "dialog",
+    "name": "查看详情弹窗",
+    "desc": "由同一弹窗组件生成，字段状态和确认动作随模式变化。",
+    "example": "draft",
+    "call": "",
+    "module": "library/controls.py",
+    "variant": "inspect_open"
+  },
+  {
+    "group": "弹窗",
+    "key": "dialog",
+    "name": "删除任务弹窗",
+    "desc": "由同一弹窗组件生成，字段状态和确认动作随模式变化。",
+    "example": "draft",
+    "call": "",
+    "module": "library/controls.py",
+    "variant": "remove_open"
+  },
+  {
+    "group": "流程",
+    "key": "steps",
+    "name": "审批进度",
+    "desc": "区分已完成、当前和后续环节。",
+    "example": "review",
+    "call": "p.steps(0, 0, 2)",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "流程",
+    "key": "flow",
+    "name": "流程节点",
+    "desc": "每一步说明当前任务与检查目标。",
+    "example": "upload",
+    "call": "p.flow(0, 0, [('选择文件', '核对格式'), ('校验批次', '检查编码'), ('查看结果', '确认接收')], 1, 610)",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "流程",
+    "key": "timeline",
+    "name": "审批与操作记录",
+    "desc": "从最近一次操作开始，保留时间、角色和业务动作。",
+    "example": "audit",
+    "call": "p.timeline(0, 0, 488, [('16:08    变更生效', '系统同步    /    已更新合同额度'), ('15:50    复核通过', '集团核查岗    /    已核对补充协议'), ('10:30    提交申请', '采购部    /    调整采购数量')])",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "反馈与状态",
+    "key": "result",
+    "name": "成功提示",
+    "desc": "保留结果和下一步说明。",
+    "example": "received",
+    "call": "p.result(0, 0, 540, '成功提示', '模拟接收 12 条数据。', 'green')",
+    "module": "library/patterns.py",
+    "variant": "green"
+  },
+  {
+    "group": "反馈与状态",
+    "key": "result",
+    "name": "异常提示",
+    "desc": "保留结果和下一步说明。",
+    "example": "invalid",
+    "call": "p.result(0, 0, 540, '异常提示', '2 条记录未通过，请核对组织编码。', 'red')",
+    "module": "library/patterns.py",
+    "variant": "red"
+  },
+  {
+    "group": "反馈与状态",
+    "key": "note",
+    "name": "上下文提示",
+    "desc": "用于解释口径、警示和信息补充。",
+    "example": "feedback",
+    "call": "p.note(0, 0, 510, '当前数据为月末快照。')\np.note(0, 62, 510, '请核对本次上报单位。', 'amber')",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "反馈与状态",
+    "key": "alertbox",
+    "name": "校验提示区",
+    "desc": "靠近表单，空值或冲突时显示具体原因。",
+    "example": "transfer",
+    "call": "p.alertbox(0, 0, 504, '请先勾选核对确认。')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "反馈与状态",
+    "key": "empty_state",
+    "name": "空数据",
+    "desc": "保留当前查询语境并提供恢复路径。",
+    "example": "none",
+    "call": "p.empty_state(0, 0, 510, '暂无匹配记录', '可调整筛选条件，或重置查询。', '重置查询', 'risk')",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "反馈与状态",
+    "key": "loading",
+    "name": "加载中",
+    "desc": "评审时手动切换到结果或取消，无后台请求。",
+    "example": "checking",
+    "call": "p.loading(0, 0, 530)",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "业务组件",
+    "key": "person_picker",
+    "name": "人员选择器",
+    "desc": "通过姓名与唯一编号消除同名歧义。",
+    "example": "transfer",
+    "call": "p.person_picker(0, 0, 394, 'person', ['林悦 · HR-018', '许明 · HR-022', '周禾 · HR-038'])",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "业务组件",
+    "key": "job_picker",
+    "name": "岗位选择器",
+    "desc": "限定目标岗位选项，联动提交回执。",
+    "example": "transfer",
+    "call": "p.job_picker(0, 0, 398, 'position', ['项目主管', '项目经理', '技术主管'])",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "业务组件",
+    "key": "tree",
+    "name": "组织树",
+    "desc": "可收起、展开和选择节点联查，示例为固定两层。",
+    "example": "roster",
+    "call": "p.tree(0, 0, 276)",
+    "module": "library/controls.py",
+    "variant": ""
+  },
+  {
+    "group": "业务组件",
+    "key": "pair",
+    "name": "键值字段",
+    "desc": "适合只读单据与档案摘要。",
+    "example": "detail",
+    "call": "p.pair(0, 0, 222, '责任单位', '华东工程公司')\np.pair(244, 0, 220, '年度预算', '4,800 万元')",
+    "module": "library/components.py",
+    "variant": ""
+  },
+  {
+    "group": "业务组件",
+    "key": "avatar",
+    "name": "员工摘要",
+    "desc": "使用脱敏编号与部门信息。",
+    "example": "transfer",
+    "call": "p.avatar(0, 0, 512, 'HR-018', '项目专员', '工程管理部    /    在岗')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "业务组件",
+    "key": "matrix",
+    "name": "人才九宫格",
+    "desc": "横向为绩效，纵向为潜力，关联右上角关键储备名单。",
+    "example": "grid",
+    "call": "p.matrix(0, 0, 162, [('待观察', 0), ('加速成长', 2), ('关键储备', 3), ('辅导改善', 1), ('稳定贡献', 3), ('专业骨干', 1), ('重点跟进', 0), ('岗位适配', 1), ('技术专长', 1)], 'talent')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "业务组件",
+    "key": "lineage",
+    "name": "指标来源链",
+    "desc": "指出来源、匹配口径与判断规则。",
+    "example": "rule",
+    "call": "p.lineage(0, 0, 618, [('薪酬系统', '发放金额'), ('预算系统', '按组织匹配'), ('预警规则', '比较两项数值')])",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "业务组件",
+    "key": "compare",
+    "name": "变更前后对照",
+    "desc": "旧值在左、新值在右，正式提交前供核对。",
+    "example": "moved",
+    "call": "p.compare(0, 0, 520, '岗位', '项目专员', '项目主管')",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "业务组件",
+    "key": "permit",
+    "name": "角色权限行",
+    "desc": "按对象区分查看、办理和导出。",
+    "example": "roles",
+    "call": "p.permit(0, 0, '个人薪资', 'access', [True, False, False, False])",
+    "module": "library/patterns.py",
+    "variant": ""
+  },
+  {
+    "group": "看板导航与指标",
+    "key": "board_tabs",
+    "name": "看板切换栏",
+    "desc": "在七种视图之间跳转，选中态与普通态共用主题。",
+    "example": "cockpit",
+    "call": "p.board_tabs(0, 0, 'cockpit')",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板导航与指标",
+    "key": "period_switch",
+    "name": "快照月份切换",
+    "desc": "比较已提供数据的月份。两个状态各自绑定完整快照。",
+    "example": "cockpit",
+    "call": "p.period_switch(0, 0, False)",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板导航与指标",
+    "key": "kpi_card",
+    "name": "趋势指标卡",
+    "desc": "标明单位、环比差和最近六期趋势。小折线单独缩放，不能比较斜率。",
+    "example": "cockpit",
+    "call": "p.kpi_card(0, 0, 320, '累计发放（万元）', '10,980', '较上月增加 1,440 万元', [5580, 6450, 7284, 8352, 9540, 10980])\np.kpi_card(336, 0, 320, '当月预警（条）', '2', '工资 1 条    /    合同 1 条', [1, 3, 1, 0, 1, 2], 'orange')",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板导航与指标",
+    "key": "legend_key",
+    "name": "图例标记",
+    "desc": "图例同时提供文字。一个页面中同一数据系列用相同的颜色。",
+    "example": "monitor",
+    "call": "p.legend_key(0, 0, '年度预算', 'mark')\np.legend_key(124, 0, '累计发放', 'brand')\np.legend_key(248, 0, '超预算', 'orange')",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板导航与指标",
+    "key": "alert_row",
+    "name": "预警下钻行",
+    "desc": "用业务对象和金额定位问题，打开对应单据。",
+    "example": "monitor",
+    "call": "p.alert_row(0, 0, 528, '华东工程公司', '工资累计超预算 120 万元', '超预算', 'red', 'detail', 'salary')",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板图表",
+    "key": "trend_line",
+    "name": "迷你趋势线",
+    "desc": "适合指标卡，按当前序列的最小值和最大值缩放。原生计划按图像输出。",
+    "example": "cockpit",
+    "call": "p.trend_line(0, 0, 224, 64, [5580, 6450, 7284, 8352, 9540, 10980])\np.trend_line(268, 0, 224, 64, [2, 3, 1, 4, 2, 1], 'green')",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板图表",
+    "key": "time_series",
+    "name": "月度折线图",
+    "desc": "六期累计发放，单位万元。保留真实点值，折线不做平滑。",
+    "example": "cockpit",
+    "call": "p.time_series(0, 4, 610, ['6 月', '7 月', '8 月', '9 月', '10 月', '11 月'], [5580, 6450, 7284, 8352, 9540, 10980])",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板图表",
+    "key": "grouped_bars",
+    "name": "双系列对比柱图",
+    "desc": "同一标尺从零开始。示例中浅蓝为预算、深蓝为累计发放，单位万元。",
+    "example": "monitor",
+    "call": "p.grouped_bars(0, 0, 610, [('华东工程公司', 4800, 4920), ('北方装备公司', 3600, 3240), ('西南技术公司', 2400, 1920), ('华南服务公司', 1200, 900)])",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板图表",
+    "key": "dot_ring",
+    "name": "占比环图",
+    "desc": "已执行金额占比，48 个标记取近似，精确值读中心数字。",
+    "example": "cockpit",
+    "call": "p.dot_ring(0, 0, '91.5%', '已执行', [(10980, 'brand'), (1020, 'barLight')])\np.dot_ring(240, 0, '50%', '已验收', [(2, 'green'), (2, 'barLight')])",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板图表",
+    "key": "composition",
+    "name": "构成堆叠条",
+    "desc": "例为技术中心 12 位参评对象，右侧同时给出人数和占比。",
+    "example": "staffing",
+    "call": "p.composition(0, 0, 520, [('高潜力', 5, 'brand'), ('中潜力', 5, 'green'), ('低潜力', 2, 'orange')])",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板图表",
+    "key": "ranking",
+    "name": "执行率排行",
+    "desc": "按执行率降序，超出 100% 时保留真实比例。",
+    "example": "cockpit",
+    "call": "p.ranking(0, 0, 580, [('华东工程公司', 102.49999999999999), ('北方装备公司', 90.0), ('西南技术公司', 80.0), ('华南服务公司', 75.0)])",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板图表",
+    "key": "heat_matrix",
+    "name": "风险热力矩阵",
+    "desc": "蓝色低于 90%，橙色 90% 至 100%，红色超过 100%。演示阈值可按客户口径更改。",
+    "example": "monitor",
+    "call": "p.heat_matrix(0, 0, 600, ['9 月', '10 月', '11 月'], [('华东工程公司', [77, 90, 102.5]), ('北方装备公司', [70, 77.8, 90]), ('西南技术公司', [61, 66.7, 80])])",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "看板图表",
+    "key": "target_row",
+    "name": "目标对照条",
+    "desc": "标准分与目标分使用同一刻度，黑色竖线为目标。",
+    "example": "results",
+    "call": "p.target_row(0, 0, 590, '项目交付及时率', 95, 100, 110)\np.target_row(0, 54, 590, '安全检查完成率', 100, 100, 110)",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "项目看板与大屏",
+    "key": "gantt_chart",
+    "name": "阶段甘特图",
+    "desc": "按自然日绘制，区间包含首尾两天。右侧为计划完成日。",
+    "example": "schedule",
+    "call": "p.gantt_chart(0, 0, 610, [('10 月', 31), ('11 月', 30), ('12 月', 31)], [('项目启动', 1, 12, '10-12', 'green'), ('现状诊断', 13, 37, '11-06', 'green'), ('方案设计', 38, 71, '12-10', 'brand'), ('实施辅导', 72, 89, '12-28', 'mark')])",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "项目看板与大屏",
+    "key": "lane_heading",
+    "name": "看板泳道标题",
+    "desc": "列标题与任务数量同时展示。",
+    "example": "kanban",
+    "call": "p.lane_heading(0, 0, 420, '待核查', 2, 'orange')\np.lane_heading(0, 56, 420, '已验收', 2, 'green')",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "项目看板与大屏",
+    "key": "task_tile",
+    "name": "任务卡片",
+    "desc": "显示任务编号、责任角色和期限或异常金额，提供业务入口。",
+    "example": "kanban",
+    "call": "p.task_tile(0, 0, 432, 'ZX-2026-031    /    03', '岗位与编制优化方案', '咨询项目组    /    咨询顾问', '计划 12 月 10 日', '方案设计', 'brand', 'delivery', 'evaluate')",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "项目看板与大屏",
+    "key": "wall_panel",
+    "name": "大屏展示面板",
+    "desc": "深色会议模式，统一标题、范围和单位位置。",
+    "example": "wall",
+    "call": "p.wall_panel(0, 0, 540, 136, '各单位预算对比', '万元')",
+    "module": "library/charts.py",
+    "variant": ""
+  },
+  {
+    "group": "项目看板与大屏",
+    "key": "wall_metric",
+    "name": "大屏数字指标",
+    "desc": "会议远读场景使用高对比度数字，辅以单位和摘要。需配深色底。",
+    "example": "wall",
+    "call": "p.rect(0, 0, 600, 116, \"#081C34\")\np.wall_metric(0, 0, 300, '预算执行率', '91.50%', '可用额度 1,020 万元')\np.wall_metric(300, 0, 300, '本月新增预警（条）', '2', '工资 1 条    /    合同 1 条', '#FFBD65')",
+    "module": "library/charts.py",
+    "variant": ""
+  }
+]

@@ -1,0 +1,4 @@
+# Preserve the files exactly as distributed, including mixed line endings.
+"AxureKit AI/**" -text
+release/*.zip binary
+release/*.txt text eol=lf

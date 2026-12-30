@@ -1,0 +1,7 @@
+{
+  "observe":{"widgets":["overview/summary","focus/summary"],"variables":[]},
+  "scenarios":[
+    {"id":"S01","steps":[{"click":"overview/navigate"}],"page":"focus","assert":{"widgets":{"focus/summary":"当前列出 1 家单位"}}},
+    {"id":"S02","steps":[{"click":"overview/navigate"},{"click":"focus/navigate"}],"page":"overview","assert":{"widgets":{"overview/summary":"当前列出 4 家单位"}}}
+  ]
+}

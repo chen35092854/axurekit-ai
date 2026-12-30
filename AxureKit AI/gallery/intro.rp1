@@ -1,0 +1,9 @@
+RP/eric target=11 name="审批入口" domain=web theme=enterprise-light
+page #list [360x160] name="申请清单"
+  box #root [360x160] layout=column padding=24 gap=16 fill="#FFFFFF"
+    label #name [300x32] "工资总额预算调整" fontSize=18
+    button #open [160x40] "查看申请" goto="detail" fill="#0042FF"
+page #detail [360x160] name="申请详情"
+  box #root [360x160] layout=column padding=24 gap=16 fill="#FFFFFF"
+    label #amount [300x32] "申请调整 120 万元" fontSize=18
+    button #back [160x40] "返回清单" goto="list" fill="#0042FF"

@@ -1,0 +1,17 @@
+﻿Mac 首次测试  |  AxureKit AI V0.7.3  |  Axure RP 11
+
+① 在 Codex 创建本地项目，或在 WorkBuddy 创建本地分组。请先在访达中双击 ZIP 完整解压，把解压后的 AxureKit AI 文件夹整体放入对应的项目或分组目录，保留隐藏文件夹。只放 ZIP 文件无法完成检查。
+
+② 在刚创建的项目或分组中新建对话，复制并发送下方 P01 提示词。
+
+请在当前项目或分组文件夹中找到已解压的 AxureKit AI 团队包。若只找到 ZIP 文件，请停止检查，提醒我完整解压后再发送 P01。若有多个版本无法确定，先让我选择。
+进入资产包根目录，调用 enterprise-axure。若未自动加载，Codex 读取 .agents/skills/enterprise-axure/SKILL.md，WorkBuddy 读取 .codebuddy/skills/enterprise-axure/SKILL.md。
+识别本机系统，选用 Python 3.10 或以上版本执行
+python3 -B -X utf8 check_env.py
+用中文说明静态预览和生成 Axure 原型文件的条件是否满足，列出缺项和解决办法。通过后提示新建用 P03，续做用 P03-B。后续沿用本次目录和解释器。只检查，不安装软件、不改配置、不生成原型。
+
+若遇到问题
+• 未找到 Python 或 Node.js，请 IT 核对本地任务可见的解释器、依赖和 PATH。安装后重启 AI 工具，重跑 P01。
+• 安装目录支持 /Applications/Axure RP 11.app 或 ~/Applications/Axure RP 11.app。若自定义安装，请让 IT 核对 AXURE_APP_RP11，使用实际 .app 的完整路径。
+• 能生成文件但 Axure 无法编辑时，核实账号授权。环境检查不会激活软件。
+• 反馈时附 macOS 版本、芯片、所用 AI 工具、P01 输出、首处报错和卡住的步骤。请隐去账号、个人路径和业务数据。

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "home",
+    "group": "工资监管",
+    "title": "工资总额穿透监管"
+  },
+  {
+    "id": "ledger",
+    "group": "工资监管",
+    "title": "所属单位预算台账"
+  },
+  {
+    "id": "empty",
+    "group": "工资监管",
+    "title": "预算台账 · 无结果"
+  },
+  {
+    "id": "detail",
+    "group": "工资监管",
+    "title": "工资总额超预算核查"
+  },
+  {
+    "id": "feedback",
+    "group": "工资监管",
+    "title": "填报整改反馈"
+  },
+  {
+    "id": "review",
+    "group": "工资监管",
+    "title": "集团复核"
+  },
+  {
+    "id": "closed",
+    "group": "工资监管",
+    "title": "整改办结记录"
+  },
+  {
+    "id": "org",
+    "group": "组织与人才",
+    "title": "组织与人员编制"
+  },
+  {
+    "id": "score",
+    "group": "绩效与项目",
+    "title": "组织绩效计分表"
+  },
+  {
+    "id": "talent",
+    "group": "组织与人才",
+    "title": "关键岗位人才盘点"
+  },
+  {
+    "id": "project",
+    "group": "绩效与项目",
+    "title": "咨询项目里程碑"
+  },
+  {
+    "id": "restricted",
+    "group": "权限与审计",
+    "title": "个人明细访问受限"
+  },
+  {
+    "id": "center",
+    "group": "业务工作台",
+    "title": "应用中心"
+  },
+  {
+    "id": "risk",
+    "group": "风险与合同",
+    "title": "预警台账"
+  },
+  {
+    "id": "ascending",
+    "group": "风险与合同",
+    "title": "预警台账 · 金额升序"
+  },
+  {
+    "id": "single",
+    "group": "风险与合同",
+    "title": "预警台账 · 合同筛选"
+  },
+  {
+    "id": "none",
+    "group": "风险与合同",
+    "title": "风险预警 · 无匹配"
+  },
+  {
+    "id": "rule",
+    "group": "风险与合同",
+    "title": "预警规则与数据来源"
+  },
+  {
+    "id": "contract",
+    "group": "风险与合同",
+    "title": "采购合同付款核查"
+  },
+  {
+    "id": "upload",
+    "group": "数据导入",
+    "title": "导入编制数据"
+  },
+  {
+    "id": "checking",
+    "group": "数据导入",
+    "title": "批次校验中"
+  },
+  {
+    "id": "invalid",
+    "group": "数据导入",
+    "title": "导入异常明细"
+  },
+  {
+    "id": "received",
+    "group": "数据导入",
+    "title": "导入结果回执"
+  },
+  {
+    "id": "roster",
+    "group": "组织与人才",
+    "title": "人员名册"
+  },
+  {
+    "id": "roster2",
+    "group": "组织与人才",
+    "title": "人员名册 · 第 2 页"
+  },
+  {
+    "id": "profile",
+    "group": "组织与人才",
+    "title": "人员档案摘要"
+  },
+  {
+    "id": "transfer",
+    "group": "组织与人才",
+    "title": "岗位异动申请"
+  },
+  {
+    "id": "moved",
+    "group": "组织与人才",
+    "title": "岗位异动回执"
+  },
+  {
+    "id": "grid",
+    "group": "组织与人才",
+    "title": "人才九宫格"
+  },
+  {
+    "id": "appeal",
+    "group": "绩效与项目",
+    "title": "绩效复议申请"
+  },
+  {
+    "id": "delivery",
+    "group": "绩效与项目",
+    "title": "阶段成果验收"
+  },
+  {
+    "id": "receipt",
+    "group": "绩效与项目",
+    "title": "业务提交回执"
+  },
+  {
+    "id": "roles",
+    "group": "权限与审计",
+    "title": "角色与数据权限"
+  },
+  {
+    "id": "audit",
+    "group": "权限与审计",
+    "title": "操作审计记录"
+  },
+  {
+    "id": "draft",
+    "group": "业务工作台",
+    "title": "监管任务草稿"
+  },
+  {
+    "id": "cockpit",
+    "group": "看板与驾驶舱",
+    "title": "集团经营驾驶舱"
+  },
+  {
+    "id": "october",
+    "group": "看板与驾驶舱",
+    "title": "集团经营驾驶舱 · 10 月"
+  },
+  {
+    "id": "monitor",
+    "group": "看板与驾驶舱",
+    "title": "DRP 监管风险看板"
+  },
+  {
+    "id": "staffing",
+    "group": "看板与驾驶舱",
+    "title": "人力资源驾驶舱"
+  },
+  {
+    "id": "results",
+    "group": "看板与驾驶舱",
+    "title": "组织绩效看板"
+  },
+  {
+    "id": "schedule",
+    "group": "看板与驾驶舱",
+    "title": "咨询项目进度看板"
+  },
+  {
+    "id": "kanban",
+    "group": "看板与驾驶舱",
+    "title": "跨业务任务看板"
+  },
+  {
+    "id": "wall",
+    "group": "看板与驾驶舱",
+    "title": "集团监管会议大屏"
+  }
+]

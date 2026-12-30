@@ -1,0 +1,1678 @@
+{
+  "observe": {
+    "widgets": [
+      "detail/status",
+      "empty/message",
+      "ledger/query",
+      "feedback/error",
+      "review/cause_view",
+      "review/action_view",
+      "review/error",
+      "closed/cause_view",
+      "closed/final_view",
+      "risk/error",
+      "risk/range_error",
+      "risk/code",
+      "rule/error",
+      "upload/error",
+      "profile/staff",
+      "profile/post",
+      "roster2/dept",
+      "transfer/error",
+      "appeal/error",
+      "receipt/opinion",
+      "receipt/subject",
+      "receipt/stage",
+      "roles/error",
+      "cockpit/paid",
+      "cockpit/rate",
+      "cockpit/balance",
+      "cockpit/alerts",
+      "october/paid",
+      "october/rate",
+      "october/balance",
+      "october/alerts"
+    ],
+    "variables": [
+      "status",
+      "reason",
+      "final",
+      "assignee",
+      "newjob",
+      "startday",
+      "direction",
+      "access",
+      "task",
+      "revision",
+      "staff",
+      "post",
+      "dept"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "D01",
+      "steps": [
+        {
+          "click": "home/open"
+        }
+      ],
+      "page": "detail",
+      "assert": {
+        "widgets": {
+          "detail/status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "steps": [
+        {
+          "click": "home/all"
+        },
+        {
+          "input": "ledger/query",
+          "value": "YJ-2026-1128"
+        },
+        {
+          "click": "ledger/find"
+        }
+      ],
+      "page": "detail",
+      "assert": {
+        "widgets": {
+          "detail/status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "steps": [
+        {
+          "click": "home/all"
+        },
+        {
+          "input": "ledger/query",
+          "value": "000"
+        },
+        {
+          "click": "ledger/find"
+        }
+      ],
+      "page": "empty",
+      "assert": {
+        "widgets": {
+          "empty/message": "未找到匹配的预警单"
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "steps": [
+        {
+          "click": "home/all"
+        },
+        {
+          "input": "ledger/query",
+          "value": "000"
+        },
+        {
+          "click": "ledger/find"
+        },
+        {
+          "click": "empty/reset"
+        }
+      ],
+      "page": "ledger",
+      "assert": {
+        "widgets": {
+          "ledger/query": ""
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "steps": [
+        {
+          "click": "home/all"
+        },
+        {
+          "click": "ledger/open"
+        },
+        {
+          "click": "detail/back"
+        }
+      ],
+      "page": "ledger",
+      "assert": {
+        "widgets": {
+          "ledger/query": ""
+        }
+      }
+    },
+    {
+      "id": "D06",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "工资补发"
+        },
+        {
+          "click": "feedback/submit"
+        }
+      ],
+      "page": "feedback",
+      "assert": {
+        "widgets": {
+          "feedback/error": "请填写异常原因和整改措施。"
+        },
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "D07",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "click": "feedback/cancel"
+        }
+      ],
+      "page": "detail",
+      "assert": {
+        "widgets": {
+          "detail/status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "D08",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "跨期补发"
+        },
+        {
+          "input": "feedback/action",
+          "value": "12 月 4 日前核对发放批次"
+        },
+        {
+          "click": "feedback/submit"
+        }
+      ],
+      "page": "review",
+      "assert": {
+        "widgets": {
+          "review/cause_view": "跨期补发",
+          "review/action_view": "12 月 4 日前核对发放批次"
+        },
+        "variables": {
+          "status": "待复核"
+        }
+      }
+    },
+    {
+      "id": "D09",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "跨期补发"
+        },
+        {
+          "input": "feedback/action",
+          "value": "12 月 4 日前核对发放批次"
+        },
+        {
+          "click": "feedback/submit"
+        },
+        {
+          "click": "review/reject"
+        }
+      ],
+      "page": "review",
+      "assert": {
+        "widgets": {
+          "review/error": "退回时必须填写复核意见。"
+        },
+        "variables": {
+          "status": "待复核"
+        }
+      }
+    },
+    {
+      "id": "D10",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "跨期补发"
+        },
+        {
+          "input": "feedback/action",
+          "value": "12 月 4 日前核对发放批次"
+        },
+        {
+          "click": "feedback/submit"
+        },
+        {
+          "input": "review/opinion",
+          "value": "补充明细"
+        },
+        {
+          "click": "review/reject"
+        }
+      ],
+      "page": "feedback",
+      "assert": {
+        "variables": {
+          "status": "待补充",
+          "reason": "补充明细"
+        }
+      }
+    },
+    {
+      "id": "D11",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "跨期补发"
+        },
+        {
+          "input": "feedback/action",
+          "value": "12 月 4 日前核对发放批次"
+        },
+        {
+          "click": "feedback/submit"
+        },
+        {
+          "input": "review/opinion",
+          "value": "补充明细"
+        },
+        {
+          "click": "review/reject"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "核算跨期"
+        },
+        {
+          "input": "feedback/action",
+          "value": "已核对 PAY-11-B"
+        },
+        {
+          "click": "feedback/submit"
+        }
+      ],
+      "page": "review",
+      "assert": {
+        "widgets": {
+          "review/action_view": "已核对 PAY-11-B"
+        },
+        "variables": {
+          "status": "待复核"
+        }
+      }
+    },
+    {
+      "id": "D12",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "跨期补发"
+        },
+        {
+          "input": "feedback/action",
+          "value": "12 月 4 日前核对发放批次"
+        },
+        {
+          "click": "feedback/submit"
+        },
+        {
+          "click": "review/approve"
+        },
+        {
+          "click": "review/cancel_confirm"
+        }
+      ],
+      "page": "review",
+      "assert": {
+        "widgets": {
+          "review/error": "已取消办结，可继续复核。"
+        },
+        "variables": {
+          "status": "待复核"
+        }
+      }
+    },
+    {
+      "id": "D13",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "跨期补发"
+        },
+        {
+          "input": "feedback/action",
+          "value": "12 月 4 日前核对发放批次"
+        },
+        {
+          "click": "feedback/submit"
+        },
+        {
+          "input": "review/opinion",
+          "value": "已核实"
+        },
+        {
+          "click": "review/approve"
+        },
+        {
+          "click": "review/finish"
+        }
+      ],
+      "page": "closed",
+      "assert": {
+        "widgets": {
+          "closed/cause_view": "跨期补发",
+          "closed/final_view": "已核实"
+        },
+        "variables": {
+          "status": "已办结"
+        }
+      }
+    },
+    {
+      "id": "D14",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "跨期补发"
+        },
+        {
+          "input": "feedback/action",
+          "value": "12 月 4 日前核对发放批次"
+        },
+        {
+          "click": "feedback/submit"
+        },
+        {
+          "input": "review/opinion",
+          "value": "已核实"
+        },
+        {
+          "click": "review/approve"
+        },
+        {
+          "click": "review/finish"
+        },
+        {
+          "click": "closed/back"
+        },
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        }
+      ],
+      "page": "closed",
+      "assert": {
+        "widgets": {
+          "closed/final_view": "已核实"
+        },
+        "variables": {
+          "status": "已办结"
+        }
+      }
+    },
+    {
+      "id": "D15",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "跨期补发"
+        },
+        {
+          "input": "feedback/action",
+          "value": "12 月 4 日前核对发放批次"
+        },
+        {
+          "click": "feedback/submit"
+        },
+        {
+          "input": "review/opinion",
+          "value": "已核实"
+        },
+        {
+          "click": "review/approve"
+        },
+        {
+          "click": "review/finish"
+        },
+        {
+          "click": "closed/restart"
+        },
+        {
+          "click": "home/open"
+        }
+      ],
+      "page": "detail",
+      "assert": {
+        "widgets": {
+          "detail/status": "待反馈"
+        },
+        "variables": {
+          "reason": "暂无",
+          "final": ""
+        }
+      }
+    },
+    {
+      "id": "D16",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        },
+        {
+          "input": "feedback/cause",
+          "value": "跨期补发"
+        },
+        {
+          "input": "feedback/action",
+          "value": "12 月 4 日前核对发放批次"
+        },
+        {
+          "click": "feedback/submit"
+        },
+        {
+          "click": "review/nav_home"
+        },
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/process"
+        }
+      ],
+      "page": "review",
+      "assert": {
+        "widgets": {
+          "review/cause_view": "跨期补发"
+        },
+        "variables": {
+          "status": "待复核"
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "steps": [
+        {
+          "click": "home/open"
+        },
+        {
+          "click": "detail/private"
+        }
+      ],
+      "page": "restricted",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "steps": [
+        {
+          "click": "home/nav_org"
+        },
+        {
+          "click": "org/score"
+        },
+        {
+          "click": "score/talent"
+        },
+        {
+          "click": "talent/privacy"
+        },
+        {
+          "click": "restricted/talent"
+        },
+        {
+          "click": "talent/org"
+        }
+      ],
+      "page": "org",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "steps": [
+        {
+          "click": "home/nav_project"
+        },
+        {
+          "click": "project/preview"
+        }
+      ],
+      "page": "org",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_risk"
+        },
+        {
+          "click": "risk/sort_order"
+        }
+      ],
+      "page": "ascending",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_risk"
+        },
+        {
+          "click": "risk/batch"
+        }
+      ],
+      "page": "risk",
+      "assert": {
+        "widgets": {
+          "risk/error": "请先勾选风险事项。"
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_risk"
+        },
+        {
+          "input": "risk/pick1",
+          "value": true
+        },
+        {
+          "input": "risk/pick2",
+          "value": true
+        },
+        {
+          "click": "risk/batch"
+        }
+      ],
+      "page": "risk",
+      "assert": {
+        "widgets": {
+          "risk/error": "所选事项已分派至集团核查岗。"
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_risk"
+        },
+        {
+          "click": "risk/advanced"
+        },
+        {
+          "input": "risk/domain",
+          "value": "采购合同"
+        },
+        {
+          "click": "risk/apply"
+        }
+      ],
+      "page": "single",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_risk"
+        },
+        {
+          "click": "risk/advanced"
+        },
+        {
+          "input": "risk/period_from",
+          "value": "2026-11-20"
+        },
+        {
+          "input": "risk/period_to",
+          "value": "2026-11-10"
+        },
+        {
+          "click": "risk/apply"
+        }
+      ],
+      "page": "risk",
+      "assert": {
+        "widgets": {
+          "risk/range_error": "起始日期不可晚于截止日期。"
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_risk"
+        },
+        {
+          "input": "risk/code",
+          "value": "abc"
+        },
+        {
+          "click": "risk/code_search"
+        },
+        {
+          "click": "none/return_all"
+        }
+      ],
+      "page": "risk",
+      "assert": {
+        "widgets": {
+          "risk/code": ""
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_risk"
+        },
+        {
+          "input": "risk/code",
+          "value": "HT-008"
+        },
+        {
+          "click": "risk/code_search"
+        },
+        {
+          "click": "contract/audit"
+        },
+        {
+          "click": "audit/linked"
+        }
+      ],
+      "page": "contract",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_rule"
+        },
+        {
+          "input": "rule/amount",
+          "value": "4,800"
+        },
+        {
+          "click": "rule/simulate"
+        }
+      ],
+      "page": "rule",
+      "assert": {
+        "widgets": {
+          "rule/error": "未超过预算，不触发预警。"
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_rule"
+        },
+        {
+          "click": "rule/simulate"
+        }
+      ],
+      "page": "rule",
+      "assert": {
+        "widgets": {
+          "rule/error": "触发预警，超出 120 万元。"
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_risk"
+        },
+        {
+          "click": "risk/advanced"
+        },
+        {
+          "click": "risk/fold"
+        },
+        {
+          "click": "risk/code_reset"
+        }
+      ],
+      "page": "risk",
+      "assert": {
+        "widgets": {
+          "risk/code": ""
+        }
+      }
+    },
+    {
+      "id": "I01",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_upload"
+        },
+        {
+          "click": "upload/validate"
+        }
+      ],
+      "page": "upload",
+      "assert": {
+        "widgets": {
+          "upload/error": "请先选择文件。"
+        }
+      }
+    },
+    {
+      "id": "I02",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_upload"
+        },
+        {
+          "click": "upload/sample_file"
+        },
+        {
+          "click": "upload/remove_file"
+        },
+        {
+          "click": "upload/validate"
+        }
+      ],
+      "page": "upload",
+      "assert": {
+        "widgets": {
+          "upload/error": "请先选择文件。"
+        }
+      }
+    },
+    {
+      "id": "I03",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_upload"
+        },
+        {
+          "click": "upload/sample_file"
+        },
+        {
+          "click": "upload/validate"
+        },
+        {
+          "click": "checking/next_cancel"
+        }
+      ],
+      "page": "upload",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "I04",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_upload"
+        },
+        {
+          "click": "upload/sample_file"
+        },
+        {
+          "click": "upload/validate"
+        },
+        {
+          "click": "checking/next"
+        },
+        {
+          "click": "invalid/retry"
+        }
+      ],
+      "page": "received",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "H01",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_roster"
+        },
+        {
+          "click": "roster/pg_2"
+        },
+        {
+          "click": "roster2/view0"
+        }
+      ],
+      "page": "profile",
+      "assert": {
+        "widgets": {
+          "profile/staff": "T-021",
+          "profile/post": "技术经理"
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_roster"
+        },
+        {
+          "input": "roster/filter",
+          "value": "技术中心"
+        },
+        {
+          "click": "roster/search"
+        }
+      ],
+      "page": "roster2",
+      "assert": {
+        "widgets": {
+          "roster2/dept": "技术中心    /    3 人"
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_roster"
+        },
+        {
+          "click": "roster/collapse"
+        },
+        {
+          "click": "roster/expand"
+        },
+        {
+          "click": "roster/branch0"
+        }
+      ],
+      "page": "org",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_transfer"
+        },
+        {
+          "click": "transfer/submit"
+        }
+      ],
+      "page": "transfer",
+      "assert": {
+        "widgets": {
+          "transfer/error": "请先勾选核对确认。"
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_transfer"
+        },
+        {
+          "input": "transfer/person",
+          "value": "许明 · HR-022"
+        },
+        {
+          "input": "transfer/position",
+          "value": "项目经理"
+        },
+        {
+          "input": "transfer/effective",
+          "value": "2027-02-01"
+        },
+        {
+          "input": "transfer/rotate",
+          "value": true
+        },
+        {
+          "input": "transfer/agree",
+          "value": true
+        },
+        {
+          "click": "transfer/submit"
+        }
+      ],
+      "page": "moved",
+      "assert": {
+        "variables": {
+          "assignee": "许明 · HR-022",
+          "newjob": "项目经理",
+          "startday": "2027-02-01",
+          "direction": "轮岗培养"
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_grid"
+        },
+        {
+          "click": "grid/pool"
+        }
+      ],
+      "page": "talent",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_appeal"
+        },
+        {
+          "click": "appeal/submit"
+        }
+      ],
+      "page": "appeal",
+      "assert": {
+        "widgets": {
+          "appeal/error": "请填写说明。"
+        }
+      }
+    },
+    {
+      "id": "H08",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_appeal"
+        },
+        {
+          "input": "appeal/subject",
+          "value": "客户满意度"
+        },
+        {
+          "input": "appeal/note",
+          "value": "补充问卷"
+        },
+        {
+          "click": "appeal/submit"
+        }
+      ],
+      "page": "receipt",
+      "assert": {
+        "widgets": {
+          "receipt/opinion": "补充问卷",
+          "receipt/subject": "客户满意度"
+        }
+      }
+    },
+    {
+      "id": "C01",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_delivery"
+        },
+        {
+          "input": "delivery/subject",
+          "value": "补充修订"
+        },
+        {
+          "input": "delivery/note",
+          "value": "请更新范围"
+        },
+        {
+          "click": "delivery/submit"
+        }
+      ],
+      "page": "receipt",
+      "assert": {
+        "widgets": {
+          "receipt/stage": "项目验收",
+          "receipt/subject": "补充修订",
+          "receipt/opinion": "请更新范围"
+        }
+      }
+    },
+    {
+      "id": "A01",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_roles"
+        },
+        {
+          "input": "roles/pay3",
+          "value": true
+        },
+        {
+          "click": "roles/save"
+        }
+      ],
+      "page": "roles",
+      "assert": {
+        "widgets": {
+          "roles/error": "个人薪资不可导出，请取消勾选。"
+        }
+      }
+    },
+    {
+      "id": "A02",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_roles"
+        },
+        {
+          "input": "roles/units",
+          "value": "本单位及下级"
+        },
+        {
+          "click": "roles/save"
+        }
+      ],
+      "page": "roles",
+      "assert": {
+        "variables": {
+          "access": "本单位及下级"
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_draft"
+        },
+        {
+          "click": "draft/create_open"
+        },
+        {
+          "input": "draft/modal_text",
+          "value": "季度追踪"
+        },
+        {
+          "click": "draft/modal_save"
+        }
+      ],
+      "page": "draft",
+      "assert": {
+        "variables": {
+          "task": "季度追踪"
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_draft"
+        },
+        {
+          "click": "draft/edit_open"
+        },
+        {
+          "input": "draft/modal_text",
+          "value": "新名称"
+        },
+        {
+          "click": "draft/modal_save"
+        }
+      ],
+      "page": "draft",
+      "assert": {
+        "variables": {
+          "revision": "新名称"
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_draft"
+        },
+        {
+          "click": "draft/inspect_open"
+        },
+        {
+          "click": "draft/modal_save"
+        }
+      ],
+      "page": "draft",
+      "assert": {
+        "variables": {
+          "revision": "编制核对"
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_draft"
+        },
+        {
+          "click": "draft/remove_open"
+        },
+        {
+          "click": "draft/modal_cancel"
+        }
+      ],
+      "page": "draft",
+      "assert": {
+        "variables": {
+          "revision": "编制核对"
+        }
+      }
+    },
+    {
+      "id": "T05",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_draft"
+        },
+        {
+          "click": "draft/remove_open"
+        },
+        {
+          "click": "draft/modal_save"
+        }
+      ],
+      "page": "draft",
+      "assert": {
+        "variables": {
+          "revision": "已删除"
+        }
+      }
+    },
+    {
+      "id": "H09",
+      "steps": [
+        {
+          "click": "home/nav_center"
+        },
+        {
+          "click": "center/open_roster"
+        },
+        {
+          "click": "roster/pg_2"
+        },
+        {
+          "click": "roster2/view0"
+        },
+        {
+          "click": "profile/apply"
+        }
+      ],
+      "page": "transfer",
+      "assert": {
+        "variables": {
+          "staff": "T-021",
+          "post": "技术经理",
+          "dept": "技术中心"
+        }
+      }
+    },
+    {
+      "id": "B01",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        }
+      ],
+      "page": "cockpit",
+      "assert": {
+        "widgets": {
+          "cockpit/paid": "10,980",
+          "cockpit/rate": "91.50%",
+          "cockpit/balance": "1,020",
+          "cockpit/alerts": "2"
+        }
+      }
+    },
+    {
+      "id": "B02",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/month_october"
+        }
+      ],
+      "page": "october",
+      "assert": {
+        "widgets": {
+          "october/paid": "9,540",
+          "october/rate": "79.50%",
+          "october/balance": "2,460",
+          "october/alerts": "1"
+        }
+      }
+    },
+    {
+      "id": "B03",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/month_october"
+        },
+        {
+          "click": "october/month_cockpit"
+        }
+      ],
+      "page": "cockpit",
+      "assert": {
+        "widgets": {
+          "cockpit/rate": "91.50%"
+        }
+      }
+    },
+    {
+      "id": "B04",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/salary"
+        }
+      ],
+      "page": "detail",
+      "assert": {
+        "widgets": {
+          "detail/status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "B05",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/view_monitor"
+        },
+        {
+          "click": "monitor/purchase"
+        }
+      ],
+      "page": "contract",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "B06",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/view_monitor"
+        },
+        {
+          "click": "monitor/risks"
+        }
+      ],
+      "page": "risk",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "B07",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/view_staffing"
+        },
+        {
+          "click": "staffing/org_detail"
+        }
+      ],
+      "page": "org",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "B08",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/view_staffing"
+        },
+        {
+          "click": "staffing/nine"
+        }
+      ],
+      "page": "grid",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "B09",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/view_results"
+        },
+        {
+          "click": "results/scores"
+        }
+      ],
+      "page": "score",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "B10",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/view_results"
+        },
+        {
+          "click": "results/dispute"
+        },
+        {
+          "click": "appeal/submit"
+        }
+      ],
+      "page": "appeal",
+      "assert": {
+        "widgets": {
+          "appeal/error": "请填写说明。"
+        }
+      }
+    },
+    {
+      "id": "B11",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/view_schedule"
+        },
+        {
+          "click": "schedule/milestones"
+        }
+      ],
+      "page": "project",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "B12",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/view_kanban"
+        },
+        {
+          "click": "kanban/evaluate"
+        }
+      ],
+      "page": "delivery",
+      "assert": {
+        "variables": {
+          "status": "待反馈"
+        }
+      }
+    },
+    {
+      "id": "B13",
+      "steps": [
+        {
+          "click": "home/nav_cockpit"
+        },
+        {
+          "click": "cockpit/view_wall"
+        },
+        {
+          "click": "wall/exit_wall"
+        }
+      ],
+      "page": "cockpit",
+      "assert": {
+        "widgets": {
+          "cockpit/paid": "10,980"
+        }
+      }
+    }
+  ]
+}
